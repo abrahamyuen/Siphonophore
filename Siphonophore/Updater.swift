@@ -129,8 +129,26 @@ final class Updater {
         if release.draft == true || release.prerelease == true { return nil }
         let dmg = release.assets.first { $0.name.lowercased().hasSuffix(".dmg") }
         return Release(version: Self.clean(release.tag_name),
-                       notes: (release.body ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
+                       notes: Self.plainText(release.body ?? ""),
                        download: dmg?.browser_download_url ?? release.html_url)
+    }
+
+    /// Release notes are written in GitHub's Markdown; show them without the formatting marks.
+    static func plainText(_ markdown: String) -> String {
+        markdown
+            .replacingOccurrences(of: "\r\n", with: "\n")
+            .split(separator: "\n", omittingEmptySubsequences: false)
+            .map { line -> String in
+                var l = String(line)
+                while l.hasPrefix("#") { l.removeFirst() }
+                if l.hasPrefix("* ") { l = "- " + l.dropFirst(2) }
+                return l.replacingOccurrences(of: "**", with: "")
+                    .replacingOccurrences(of: "__", with: "")
+                    .replacingOccurrences(of: "`", with: "")
+                    .trimmingCharacters(in: .whitespaces)
+            }
+            .joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// "v1.2" → "1.2"
