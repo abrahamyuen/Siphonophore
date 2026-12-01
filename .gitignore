@@ -1,0 +1,11 @@
+# Kept on this Mac only
+Not on GitHub/
+
+# Build output (the DMG and zip go on the Releases page instead)
+build/
+Release/
+
+# Xcode and macOS clutter
+xcuserdata/
+*.xcuserstate
+.DS_Store

@@ -1,0 +1,31 @@
+Siphonophore — how to install and open it
+=========================================
+
+Siphonophore is free and works offline. The only time it goes online is a daily check
+for a newer version on its GitHub page (Settings → General lets you turn this off). It isn't from the App Store and isn't
+notarised by Apple, so macOS asks you to confirm the first time you open it.
+
+1. Drag Siphonophore into your Applications folder (from the DMG), or unzip it and
+   move Siphonophore.app into Applications.
+
+2. Open it the first time:
+
+   macOS 15 Sequoia or later
+   - Double-click Siphonophore. macOS says it can't check it. Click Done (not Move to Bin).
+   - Open System Settings → Privacy & Security, scroll down to "Siphonophore was blocked…"
+     and click Open Anyway. Confirm with your password or Touch ID, then click Open.
+
+   macOS 14 Sonoma
+   - Right-click (or Control-click) Siphonophore in Applications and choose Open,
+     then click Open again.
+
+   You only do this once. After that it opens like any other app.
+
+3. macOS may ask:
+   - to let Siphonophore send notifications (optional: it tells you when copies finish or fail);
+   - to let it find devices on your local network (needed only if you copy to or from a NAS
+     or file server);
+   - to let it access removable volumes or network volumes (click Allow so it can copy).
+
+Needs macOS 14 Sonoma or later (Apple silicon or Intel).
+Checksum lists (MHL) and History are kept in ~/Library/Application Support/Siphonophore.
